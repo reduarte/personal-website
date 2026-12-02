@@ -23,6 +23,11 @@ design:
   columns: '2'
 ---
 
+### Guest Lecturer — ECON 734 / PLSC 721: Political Economy of Development
+Yale University – New Haven, CT – Fall 2026
+- Taught by Gerard Padró i Miquel and Rohini Pande at Yale University
+- [Course Website](https://coursetable.com/catalog?course-modal=202603-12575)
+
 ### Teaching Fellow — DPI-410: The Politics of Development
 Harvard Kennedy School – Cambridge, MA – Spring 2023
 - Taught by Gautam Nair at the Harvard Kennedy School
