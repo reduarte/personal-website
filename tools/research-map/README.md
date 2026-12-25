@@ -76,4 +76,4 @@ in the code:
 
 Two changes were made for this site: `make_map.py` builds one home-page map instead of two, and
 `src/map.css` takes its ink, accent, rules and typefaces from the page's own CSS variables
-(`assets/css/site.css`), so the map follows the site's look without being rebuilt.
+(`assets/css/looks.css`), so the map follows the site's look without being rebuilt.
