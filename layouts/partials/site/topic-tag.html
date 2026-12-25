@@ -1,0 +1,4 @@
+{{- /* The topic of an entry, from its map tag: a dot in the topic's color and its name. */ -}}
+{{- with index (where site.Data.research_map.themes "id" .) 0 -}}
+<span class="topic-tag"><span class="topic-tag__dot" style="background:{{ .color }}"></span>{{ .name }}</span>
+{{- end -}}

@@ -1,0 +1,148 @@
+/* research-map styles. Everything sits under .rmap, so the map keeps its look on any page and leaves
+   the page alone. Adapted from research-map 1.1.0 (MIT; see LICENSE): the site's ink, navy and
+   typefaces; marks by stage and kind; the key as a row of filter buttons. Theme colors are in
+   data/research_map.yaml. */
+.rmap { --rmap-ink: #17202b; --rmap-muted: #4a5462; --rmap-title: #1d3f6e; --rmap-link: #1d3f6e;
+  --rmap-line: #dde2ea; --rmap-mat: #f4f6f9; --rmap-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  position: relative; margin: 6px 0 12px; color: var(--rmap-ink); line-height: 1.6; }
+.rmap *, .rmap *::before, .rmap *::after { box-sizing: border-box; }
+.rmap a { color: var(--rmap-link); text-decoration: none; }
+.rmap a:hover { text-decoration: underline; }
+.rmap-wrap { position: relative; }
+.rmap-row { position: relative; display: flex; align-items: center; gap: 28px; }  /* timeline: beside */
+.rmap-row > .rmap-wrap { min-width: 0; }
+.rmap-svg { width: 100%; height: auto; display: block; overflow: visible; margin: 0 auto; }
+.rmap-key { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 18px; color: var(--rmap-muted); font-size: 13.5px; margin: 10px 0 0; padding-top: 12px; border-top: 1px solid var(--rmap-line); }
+/* the Map / Timeline switch, drawn as two joined buttons */
+.rmap-views { display: inline-flex; white-space: nowrap; }
+.rmap-views a { padding: 2px 11px; border: 1px solid #b8c0ca; color: var(--rmap-title); background: #fff; text-decoration: none; }
+.rmap-views a + a { border-left: 0; }
+.rmap-views a:first-child { border-radius: 2px 0 0 2px; }
+.rmap-views a:last-child { border-radius: 0 2px 2px 0; }
+.rmap-views a:hover { text-decoration: none; background: var(--rmap-mat); }
+.rmap-views a.rmap-on { background: var(--rmap-title); border-color: var(--rmap-title); color: #fff; }
+/* the key: one button per kind of mark, with its count; a click shows that kind only */
+.rmap-k { display: flex; flex-wrap: wrap; gap: 6px; }
+.rmap-kb { display: inline-flex; align-items: center; gap: 6px; font: inherit; color: var(--rmap-muted); background: none; border: 1px solid transparent; border-radius: 2px; padding: 2px 8px 2px 6px; cursor: pointer; }
+.rmap-kb:hover { border-color: var(--rmap-line); color: var(--rmap-ink); }
+.rmap-kb[aria-pressed="true"] { border-color: var(--rmap-title); color: var(--rmap-ink); background: #fff; }
+.rmap-kb span { color: #6a7482; font-variant-numeric: tabular-nums; }
+span.rmap-kb, span.rmap-kb:hover { cursor: default; border-color: transparent; color: var(--rmap-muted); padding-left: 0; }  /* local: a key that is not a filter */
+.rmap-g { flex: none; overflow: visible; }
+.rmap-g .rmap-shape { stroke-width: 2.4; }
+.rmap-link { stroke: #9aa9b1; stroke-opacity: 0; fill: none; transition: stroke-opacity .2s; }
+.rmap-node { cursor: pointer; transition: opacity .2s; outline: none; }
+.rmap-node .rmap-shape { stroke-width: 2.4; }
+.rmap-node .rmap-mark { transition: transform .18s ease-out; }
+.rmap-node.rmap-hot .rmap-mark { transform: scale(1.6); }
+.rmap-node:focus-visible .rmap-shape { stroke-width: 4; }
+.rmap-dash { stroke-dasharray: 3.2 2.7; }
+.rmap-hit { fill: transparent; stroke: none; }
+.rmap-label { font-size: 13.5px; font-weight: 600; fill: var(--rmap-ink); text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; transition: opacity .4s; cursor: pointer; }
+.rmap-label:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rmap-halo { fill-opacity: .09; cursor: pointer; transition: fill-opacity .2s, opacity .4s; }
+.rmap-halo:hover { fill-opacity: .17; }
+.rmap-halo { stroke-opacity: 0; }
+/* layout: overlap: each circle drawn with a thin edge, so the overlaps read */
+.rmap-venn .rmap-halo { fill-opacity: .1; stroke-opacity: .35; stroke-width: 1.2; }
+.rmap-venn .rmap-halo:hover { fill-opacity: .17; }
+.rmap-halo.rmap-held, .rmap-venn .rmap-halo.rmap-held { fill-opacity: .22; }
+.rmap-svg.rmap-grabbing, .rmap-svg.rmap-grabbing * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
+/* the year a published paper first came out (posted:), shown on the timeline while you point at it */
+.rmap-ghost { pointer-events: none; }
+.rmap-ghost path { fill: none; stroke-width: 1.8; stroke-opacity: .8; }
+.rmap-ghost circle { fill: #fff; stroke-width: 2.4; stroke-dasharray: 3 2.4; }
+.rmap-band { fill: none; stroke: #c9d0d9; stroke-opacity: .7; stroke-linecap: round; pointer-events: none; }
+.rmap-bands { transition: opacity .4s; }
+.rmap-hover { font-size: 12.5px; fill: var(--rmap-ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.rmap-axis { opacity: 0; transition: opacity .4s; pointer-events: none; }
+.rmap-axis line { stroke: var(--rmap-line); }
+.rmap-axis .rmap-lane { font-size: 12.5px; font-weight: 600; fill: var(--rmap-ink); text-anchor: end; dominant-baseline: middle; }
+.rmap-axis .rmap-year { font-size: 12px; fill: var(--rmap-muted); text-anchor: middle; }
+.rmap-axis .rmap-pipe { font-size: 11.5px; font-weight: 600; fill: var(--rmap-ink); }
+.rmap-axis .rmap-sep { stroke: #b8c0ca; }
+.rmap-axis .rmap-lane-top { text-anchor: middle; dominant-baseline: auto; font-size: 12.5px; }
+.rmap-axis .rmap-year-side { text-anchor: end; }
+/* pointing at a dot, or showing one theme, dims the rest */
+.rmap-svg.rmap-dim .rmap-bands { opacity: .25; }
+.rmap-svg.rmap-dim .rmap-halo { opacity: .5; }
+.rmap-svg.rmap-dim .rmap-node { opacity: .2; }
+.rmap-svg.rmap-dim .rmap-node.rmap-on { opacity: 1; }
+.rmap-svg.rmap-dim .rmap-link.rmap-on { stroke-opacity: .85; stroke: #4a5462; }
+.rmap-svg.rmap-dim .rmap-label { opacity: .35; }
+.rmap-svg.rmap-dim .rmap-label.rmap-on { opacity: 1; }
+/* the timeline hides the bubbles, bands and theme names */
+.rmap-svg.rmap-time .rmap-halos, .rmap-svg.rmap-time .rmap-bands { opacity: 0; pointer-events: none; }
+.rmap-svg.rmap-time .rmap-axis { opacity: 1; }
+.rmap-svg.rmap-time .rmap-label, .rmap-svg.rmap-time.rmap-dim .rmap-label { opacity: 0; pointer-events: none; }
+/* layout: network: each theme a solid hub with its name inside; each paper on a line from its hub, a few
+   words under its dot; a dotted line to another theme shows after a click on the paper or on a hub */
+.rmap-net .rmap-halo { fill-opacity: 1; }
+.rmap-net .rmap-halo:hover { fill-opacity: .86; }
+.rmap-net .rmap-halo.rmap-held { fill-opacity: .8; }
+.rmap-label.rmap-in { stroke: none; pointer-events: none; }
+.rmap-label.rmap-in:hover { text-decoration: none; }
+.rmap-spokes { pointer-events: none; transition: opacity .4s; }
+.rmap-spoke path { fill: none; stroke-linecap: round; transition: opacity .2s; }
+.rmap-spoke .rmap-main { stroke-width: 2.4; stroke-opacity: .55; }
+.rmap-spoke .rmap-also { stroke-width: 1.6; stroke-dasharray: 2 5; opacity: 0; }
+.rmap-spoke.rmap-open .rmap-also { opacity: 1; }
+.rmap-name { font-size: 11.5px; fill: var(--rmap-ink); text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; transition: opacity .3s; }
+.rmap-svg.rmap-dim .rmap-spoke { opacity: .15; }
+.rmap-svg.rmap-dim .rmap-spoke.rmap-on { opacity: 1; }
+.rmap-svg.rmap-dim .rmap-spoke.rmap-on .rmap-main { stroke-opacity: .9; }
+.rmap-svg.rmap-net.rmap-dim .rmap-halo { opacity: .4; }
+.rmap-svg.rmap-net.rmap-dim .rmap-halo.rmap-on { opacity: 1; }
+.rmap-svg.rmap-net.rmap-dim .rmap-label.rmap-in { opacity: 1; }
+.rmap-svg.rmap-time .rmap-spokes, .rmap-svg.rmap-time .rmap-name { opacity: 0; pointer-events: none; }
+/* where: buttons above the map; the papers set elsewhere fade, unless you point at one */
+.rmap-where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13px; color: var(--rmap-muted); }
+.rmap-where > span { font-weight: 600; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--rmap-title); margin-right: 4px; }
+.rmap-where button { font: inherit; color: var(--rmap-title); background: #fff; border: 1px solid #b8c0ca; border-radius: 2px; padding: 1px 9px; cursor: pointer; }
+.rmap-where button:hover { border-color: var(--rmap-title); }
+.rmap-where button[aria-pressed="true"] { background: var(--rmap-title); border-color: var(--rmap-title); color: #fff; }
+.rmap-svg .rmap-node.rmap-out:not(.rmap-hot), .rmap-svg.rmap-dim .rmap-node.rmap-out.rmap-on:not(.rmap-hot) { opacity: .13; }
+.rmap-svg .rmap-spoke.rmap-out, .rmap-svg.rmap-dim .rmap-spoke.rmap-out.rmap-on { opacity: .1; }
+/* the card */
+.rmap-pop { position: absolute; z-index: 5; width: 520px; max-width: 100%; background: rgba(255,255,255,.94);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); border: 1px solid #b8c0ca; border-top: 2px solid var(--rmap-title); border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(23, 32, 43, .14); padding: 18px 22px 16px; font-size: 15px; line-height: 1.55; }
+.rmap-pop[hidden] { display: none; }
+@media (hover: hover) { .rmap-pop { cursor: grab; } .rmap-pop a, .rmap-pop button { cursor: pointer; } }
+/* touch: a held finger scans or moves the map's dots and circles, and a finger drags the card, so no text
+   selection or press menu there */
+.rmap-svg, .rmap-pop { -webkit-touch-callout: none; }
+.rmap-pop { touch-action: none; }
+@media (hover: none) { .rmap-svg, .rmap-pop { -webkit-user-select: none; user-select: none; } }
+.rmap-pop.rmap-drag { cursor: grabbing; user-select: none; -webkit-user-select: none; box-shadow: 0 14px 38px rgba(23, 32, 43, .22); }
+.rmap-pop .rmap-x { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--rmap-muted); cursor: pointer; padding: 4px; }
+.rmap-pop .rmap-head { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: start; padding-right: 14px; }
+.rmap-pop .rmap-head:not(:has(img)) { grid-template-columns: 1fr; }
+.rmap-pop img { width: 180px; height: 180px; object-fit: contain; background: var(--rmap-mat); border-radius: 4px; }
+.rmap-pop .rmap-tag { display: block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--rmap-muted); margin-bottom: 6px; }
+.rmap-pop .rmap-tag i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
+.rmap-pop .rmap-t { display: block; font-family: var(--rmap-serif); font-weight: 600; font-size: 19px; color: var(--rmap-ink); line-height: 1.3; margin: 1px 0 6px; }
+.rmap-pop a.rmap-t:hover { color: var(--rmap-title); }
+.rmap-pop .rmap-au, .rmap-pop .rmap-ve { color: var(--rmap-muted); font-size: 14.5px; }
+.rmap-pop .rmap-aw { margin-top: 5px; color: var(--rmap-ink); font-size: 14px; }  /* local */
+.rmap-pop .rmap-aw::before { content: "Award"; margin-right: 8px; padding: 2px 5px 1px; border: 1px solid currentColor; border-radius: 2px; color: var(--rmap-title); font-size: 10.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+.rmap-pop .rmap-s { margin: 12px 0 0; }
+.rmap-pop .rmap-ab { margin: 12px 0 0; color: var(--rmap-muted); font-size: 14.5px; }
+.rmap-pop .rmap-go { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; font-size: 14px; }
+.rmap-pop .rmap-go a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: rgba(29, 63, 110, .32); }
+.rmap-pop .rmap-go a:hover { text-decoration-color: currentColor; }
+.rmap-pop .rmap-go .rmap-main-link { font-weight: 600; }
+/* local: in a page's own map the card is short (no abstract), so it is narrower and covers less of the map;
+   its one action is to go to the work in the page's list */
+.rmap-pop.rmap-pop-short { width: 380px; padding: 16px 18px 16px; }
+.rmap-pop .rmap-goto { font: inherit; font-weight: 600; color: var(--rmap-title); background: #fff; border: 1px solid var(--rmap-title); border-radius: 2px; padding: 8px 14px; cursor: pointer; }
+.rmap-pop .rmap-goto:hover, .rmap-pop .rmap-goto:active { background: var(--rmap-title); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .rmap-node .rmap-mark { transition: none; } }
+/* narrow screens: a smaller card, the picture above the text */
+@media (max-width: 640px) {
+  .rmap-pop { padding: 14px 16px 12px; font-size: 14px; line-height: 1.5; }
+  .rmap-pop .rmap-head { grid-template-columns: 1fr; }
+  .rmap-pop img { width: 100%; height: 140px; }
+  .rmap-pop .rmap-t { font-size: 17px; }
+  .rmap-key { font-size: 13px; }
+}

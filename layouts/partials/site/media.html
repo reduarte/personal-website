@@ -1,0 +1,56 @@
+{{- $d := site.Data.media -}}
+{{- $shown := 6 -}}
+{{- $shownTopics := 3 -}}
+{{- /* One appearance per outlet, except a syndicated column (date on the entry), which counts once. */ -}}
+{{- $n := 0 -}}
+{{- range $d.interviews }}{{ range .entries }}
+  {{- if or .date (not .appearances) }}{{ $n = add $n 1 }}{{ else }}{{ $n = add $n (len .appearances) }}{{ end -}}
+{{ end }}{{ end -}}
+<section class="section" id="opinion" aria-labelledby="media-h">
+  <div class="wrap section__grid">
+    <div class="section__label">
+      <h2 id="media-h">Media and opinion</h2>
+      <ul class="toc">
+        <li><a href="#opinion-articles"><span>Opinion articles</span><span class="n">{{ len $d.opinion }}</span></a></li>
+        <li><a href="#interviews"><span>Interviews and media</span><span class="n">{{ $n }}</span></a></li>
+      </ul>
+      <p class="related" data-related-note hidden>Marked below: pieces related to <cite></cite>. <button type="button" class="link-btn" data-related-clear>Clear</button></p>
+    </div>
+    <div class="section__body columns">
+      {{- $rest := after $shown $d.opinion }}
+      <div class="group" id="opinion-articles">
+        <h3>Opinion articles</h3>
+        <ul class="clips">
+          {{- range first $shown $d.opinion }}
+          {{ partial "site/clip.html" . }}
+          {{- end }}
+        </ul>
+        {{- if $rest }}
+        <details class="more">
+          <summary>Show {{ len $rest }} earlier articles <svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <ul class="clips">
+            {{- range $rest }}
+            {{ partial "site/clip.html" . }}
+            {{- end }}
+          </ul>
+        </details>
+        {{- end }}
+      </div>
+      {{- $restTopics := after $shownTopics $d.interviews }}
+      <div class="group" id="interviews">
+        <h3>Interviews and media</h3>
+        {{- range first $shownTopics $d.interviews }}
+        {{ partial "site/topic.html" . }}
+        {{- end }}
+        {{- if $restTopics }}
+        <details class="more">
+          <summary>Show {{ len $restTopics }} more topics <svg class="icon"><use href="#i-chevron"/></svg></summary>
+          {{- range $restTopics }}
+          {{ partial "site/topic.html" . }}
+          {{- end }}
+        </details>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>

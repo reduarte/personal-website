@@ -1,0 +1,44 @@
+{{- $d := site.Data.teaching -}}
+{{- $groups := slice "Instructor" "Teaching fellow" -}}
+<section class="section" id="teaching" aria-labelledby="teaching-h">
+  <div class="wrap section__grid">
+    <div class="section__label">
+      <h2 id="teaching-h">Teaching</h2>
+      <ul class="toc">
+        {{- range $groups }}
+        <li><a href="#{{ . | urlize }}"><span>{{ . }}</span><span class="n">{{ len (where $d.courses "group" .) }}</span></a></li>
+        {{- end }}
+      </ul>
+    </div>
+    <div class="section__body">
+      {{- with $d.award }}
+      <p class="note">{{ . | markdownify }}</p>
+      {{- end }}
+      {{- range $g := $groups }}
+      <div class="group" id="{{ $g | urlize }}">
+        <h3>{{ $g }}</h3>
+        <ol class="ledger">
+          {{- range where $d.courses "group" $g }}
+          <li class="row">
+            <p class="row__date">{{ .term }}</p>
+            <div class="row__body">
+              <h4 class="row__title">{{ with .code }}<span class="code">{{ . }}</span>{{ end }}{{ .title | markdownify }}</h4>
+              {{- with .topic }}
+              <p class="row__topic">{{ . }}</p>
+              {{- end }}
+              <p class="row__meta">{{ .institution }}{{ with .place }}<span class="dot">·</span>{{ . }}{{ end }}{{ with .role }}<span class="dot">·</span>{{ . }}{{ end }}</p>
+              {{- range .notes }}
+              <p class="row__meta">{{ . | markdownify }}</p>
+              {{- end }}
+              {{- with .links }}
+              <p class="row__links">{{ range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>{{ end }}</p>
+              {{- end }}
+            </div>
+          </li>
+          {{- end }}
+        </ol>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

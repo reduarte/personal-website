@@ -1,0 +1,48 @@
+{{- $p := site.Data.profile -}}
+{{- $img := resources.Get "media/portrait.jpg" -}}
+{{- $small := $img.Resize "320x" -}}
+<section class="hero hero--{{ $p.hero | default "paper" }}" id="about" aria-labelledby="name">
+  <div class="wrap hero__grid">
+    <div class="hero__main">
+      <div class="hero__head">
+        <p class="eyebrow eyebrow--rule"><span class="nowrap">{{ $p.role }}</span> <span class="dot">·</span> <span class="nowrap">{{ $p.institution }}</span></p>
+        <h1 id="name">{{ $p.name }}</h1>
+      </div>
+      <div class="hero__bio">
+        {{- range $i, $para := $p.bio }}
+        <p{{ if eq $i 0 }} class="lead"{{ end }}>{{ $para | markdownify }}</p>
+        {{- end }}
+        <ul class="hero__links">
+          <li><a class="btn btn--solid" href="{{ $p.cv | relURL }}">Curriculum vitae <svg class="icon"><use href="#i-down"/></svg></a></li>
+          {{- range $p.links }}
+          <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a></li>
+          {{- end }}
+          <li><a href="mailto:{{ $p.contact.email }}">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <aside class="hero__side" aria-label="Profile">
+      <figure class="portrait">
+        <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 320w, {{ $img.RelPermalink }} {{ $img.Width }}w" sizes="(max-width: 860px) 160px, 300px" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Portrait of {{ $p.name }}">
+      </figure>
+      <div class="facts">
+        <section>
+          <h2>Research interests</h2>
+          <ul>
+            {{- range $p.interests }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
+        </section>
+        <section>
+          <h2>Education</h2>
+          <ul>
+            {{- range $p.education }}
+            <li>{{ .degree }}<span class="sub">{{ .institution }}, {{ .year }}</span></li>
+            {{- end }}
+          </ul>
+        </section>
+      </div>
+    </aside>
+  </div>
+</section>

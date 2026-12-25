@@ -1,0 +1,18 @@
+{{- with site.Data.profile.highlights }}
+<section class="highlights" aria-labelledby="recent-h">
+  <div class="wrap section__grid">
+    <div class="section__label">
+      <h2 class="eyebrow" id="recent-h">Recent</h2>
+    </div>
+    <ul class="cards">
+      {{- range . }}
+      <li class="card">
+        <p class="card__kind">{{ .kind }}</p>
+        <h3><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title | markdownify }}</a></h3>
+        <p class="card__src">{{ .source }}, {{ .date }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}

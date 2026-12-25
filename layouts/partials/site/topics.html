@@ -1,0 +1,24 @@
+{{- /* A section's map and topic filter. Call with: map (the name of the map in
+       assets/js/research-map-sections.js), noun and nouns (what one entry is called), and themes
+       (the theme ids of the section's entries, one per entry). Themes, names and colors come from
+       data/research_map.yaml. Without JavaScript the block is hidden and the list shows everything. */ -}}
+{{- $m := site.Data.research_map -}}
+{{- $size := index site.Data.research_map_sizes .map -}}
+{{- $ids := .themes -}}
+<div class="topics">
+  <figure class="mapfig">
+    <div class="mapbox" data-research-map="{{ .map }}" role="group" aria-label="Map of {{ .nouns }} by topic"{{ with $size }} style="--map-wide:{{ .wide | safeCSS }};--map-tall:{{ .tall | safeCSS }}"{{ end }}></div>
+    <figcaption class="mapnote">Each mark is a {{ .noun }}, placed in its topic. Select a mark to go to the {{ .noun }} in the list below, or a bubble to filter the list by topic. <a href="{{ "research-map/" | relURL }}">See research and policy on one map</a>.</figcaption>
+  </figure>
+  <div class="filter" role="group" aria-label="Filter {{ .nouns }} by topic">
+    <span class="filter__label">Topic</span>
+    <button type="button" class="chip" data-topic="" aria-pressed="true">All <span class="n">{{ len $ids }}</span></button>
+    {{- range $t := $m.themes }}
+    {{- $n := len (where $ids "id" $t.id) }}
+    {{- if $n }}
+    <button type="button" class="chip" data-topic="{{ $t.id }}" aria-pressed="false"><span class="chip__dot" style="background:{{ $t.color }}"></span>{{ $t.name }} <span class="n">{{ $n }}</span></button>
+    {{- end }}
+    {{- end }}
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-topics-status></p>
+</div>

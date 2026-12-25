@@ -1,0 +1,4 @@
+<li class="clip"{{ with .topic }} data-topic="{{ . }}"{{ end }}>
+  <h4><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title | markdownify }}</a></h4>
+  <p class="clip__meta">{{ .outlet }}<span class="dot">·</span>{{ .date }}</p>
+</li>

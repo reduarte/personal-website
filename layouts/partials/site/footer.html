@@ -1,0 +1,36 @@
+{{- $p := site.Data.profile -}}
+<footer class="site-footer" id="contact" aria-labelledby="contact-h">
+  <div class="wrap section__grid">
+    <div class="section__label">
+      <h2 id="contact-h">Contact</h2>
+    </div>
+    <div class="footer__cols">
+      <div>
+        <h3>Email</h3>
+        <p><a href="mailto:{{ $p.contact.email }}">{{ $p.contact.email }}</a></p>
+        {{- with $p.contact.zoom }}
+        <p><a href="{{ . }}" target="_blank" rel="noopener">Zoom room</a></p>
+        {{- end }}
+      </div>
+      <div>
+        <h3>Office</h3>
+        <address>{{ range $i, $l := $p.contact.address }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</address>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <ul>
+          {{- range $p.links }}
+          <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a></li>
+          {{- end }}
+          <li><a href="{{ $p.cv | relURL }}">Curriculum vitae (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="footer__base">
+      <p>© {{ now.Format "2006" }} {{ $p.name }}</p>
+      <p>Updated {{ now.Format "January 2006" }}</p>
+    </div>
+  </div>
+</footer>

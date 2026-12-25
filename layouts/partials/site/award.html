@@ -1,0 +1,10 @@
+<li class="row">
+  <p class="row__date">{{ .year }}</p>
+  <div class="row__body">
+    <h3 class="row__title">{{ .name }}</h3>
+    <p class="row__meta">{{ .by }}</p>
+    {{- with .for }}
+    <p class="row__meta">For the article {{ if $.key }}<a href="#w-{{ $.key }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</p>
+    {{- end }}
+  </div>
+</li>
