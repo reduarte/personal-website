@@ -2,22 +2,24 @@
 """Build the site's research maps from its data files.
 
     pip install pyyaml
-    python3 tools/research-map/make_map.py
+    python tools/research-map/make_map.py
 
 Reads data/research.yaml and data/policy.yaml (every entry with a `map:` tag) and
 data/research_map.yaml (themes, hand-made links), and writes three files:
 
     assets/js/research-map.js            research and policy writing on one map, for /research-map/
-    assets/js/research-map-sections.js   two smaller maps for the home page: the papers of the Research
-                                         section and the reports of the Policy section
+    assets/js/research-map-sections.js   the smaller map of the home page: the papers of the Research
+                                         section
     data/research_map_sizes.yaml         the size of each drawing, so the pages can keep room for it
 
 Commit the three with the data change: the site's host only runs Hugo, so the maps are not rebuilt there.
 
-    python3 tools/research-map/make_map.py --layout network     # try another look
-    python3 tools/research-map/make_map.py --out /tmp/map       # the full map and a plain page, somewhere else
+    python tools/research-map/make_map.py --layout network     # try another look
+    python tools/research-map/make_map.py --out some/folder    # the full map and a plain page, somewhere else
 
-The drawing itself is build.py and src/, adapted from https://github.com/xuyiqing/research-map.
+The drawing itself is build.py and src/, adapted by Jose Morales-Arilla (josemoralesarilla.com) from
+https://github.com/xuyiqing/research-map. This site's changes to his version: one home-page map
+instead of two (SECTIONS), and the map takes its ink, accent and typefaces from the page (src/map.css).
 """
 import argparse
 import contextlib
@@ -41,8 +43,10 @@ import build as rmap  # noqa: E402
 # the stage of a research entry comes from the group it is listed in, unless its status says otherwise
 GROUP_STAGE = {"publications": "published", "chapters": "published", "revise-and-resubmit": "revise and resubmit",
                "working-papers": "working", "work-in-progress": "in progress"}
-# the home page's maps: name, the kind of work each shows
-SECTIONS = [("research", "research"), ("policy", "policy")]
+# the home page's maps: name, the kind of work each shows. This site has one, in the Research section;
+# the Policy section is a short list without a map. To give it one, add ("policy", "policy") here and
+# call the site/topics.html partial from layouts/partials/site/policy.html.
+SECTIONS = [("research", "research")]
 # The words on the button of a section map's card (the card opens when a mark is tapped on a touch screen).
 GO = {"research": "Go to the paper in the list", "policy": "Go to the report in the list"}
 

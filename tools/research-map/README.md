@@ -1,15 +1,17 @@
 # Research maps
 
-Builds the site's interactive maps: one for the papers of the Research section and one for the
-reports of the Policy section (both on the home page), and one with everything at `/research-map/`.
+Builds the site's interactive maps: the map of the papers in the Research section of the home
+page, and the map at `/research-map/`, which shows papers and policy writing together.
 
     pip install pyyaml
-    python3 tools/research-map/make_map.py
+    python tools/research-map/make_map.py
+
+On this machine the interpreter is `python` (`python3` is a Windows stub that does not run).
 
 This reads `data/research.yaml`, `data/policy.yaml` and `data/research_map.yaml` and writes
 
 - `assets/js/research-map.js`, the map of the `/research-map/` page;
-- `assets/js/research-map-sections.js`, the two maps of the home page in one file;
+- `assets/js/research-map-sections.js`, the map of the home page;
 - `data/research_map_sizes.yaml`, the size of each drawing, which the pages use to keep room for a
   map before it is drawn.
 
@@ -18,42 +20,51 @@ rebuilt there.
 
 To try a change without touching the site, write the full map and a plain page somewhere else:
 
-    python3 tools/research-map/make_map.py --out /tmp/map
-    python3 tools/research-map/make_map.py --out /tmp/map --layout network
+    python tools/research-map/make_map.py --out some/folder
+    python tools/research-map/make_map.py --out some/folder --layout network
 
 ## What goes on the maps
 
-Every entry in `data/research.yaml` and every report in `data/policy.yaml` with a `map:` tag:
-`map: {key: my-paper, theme: trade, where: [Mexico]}`. `key` is a short id (it is also the entry's
-address on the home page, `#w-my-paper`), `theme` is an id from `data/research_map.yaml`, and
-`where` lists the places the work is about.
+Every entry in `data/research.yaml` and every piece in `data/policy.yaml` with a `map:` tag:
+`map: {key: my-paper, theme: customs, where: [Paraguay]}`. `key` is a short id (it is also the
+entry's address on the home page, `#w-my-paper`), `theme` is an id from `data/research_map.yaml`,
+and `where` lists the places the work is about.
 
-A work's stage comes from where it is listed: Publications and chapters are published (or accepted,
-when the entry says `status: "Accepted"`), then revise and resubmit, working papers, and work in
-progress. A report with `status: "Draft"` is drawn as in progress.
+A paper's stage comes from the group it is listed in, by the group's `id`: `publications` are
+published (or accepted, when the entry says `status: "Accepted"`), `working-papers` are working
+papers, and `work-in-progress` is drawn as in progress. A policy piece with `status: "Draft"` is
+drawn as in progress.
 
-Themes, their colors, the Where buttons of the full map and hand-made corrections to the links are
-all in `data/research_map.yaml`. The same themes are the topic buttons above the two lists.
+Themes, their colors, the Where buttons of the full map and hand-made links are all in
+`data/research_map.yaml`. The same themes are the topic buttons above the paper list.
 
-## How the home page works with its maps
+Links between works come from the words their titles and abstracts share. A paper without an
+abstract has only its title to go on, so most links are set by hand under `links: add:`. When a
+paper gets an abstract, check whether its hand-made links are still needed.
 
-The two home-page maps are built with `embed: true`: they carry no abstracts, their key is a plain
-legend, and they tell the page what the reader selects. `assets/js/site.js` listens: a mark goes to
-the entry with that key in the list (`rmap:select`), a bubble sets the topic filter (`rmap:theme`),
-and the topic buttons set the map's theme in return (`box.rmapTheme`).
+## How the home page works with its map
+
+The home-page map is built with `embed: true`: it carries no abstracts, its key is a plain legend,
+and it tells the page what the reader selects. `assets/js/site.js` listens: a mark goes to the entry
+with that key in the list (`rmap:select`), a bubble sets the topic filter (`rmap:theme`), and the
+topic buttons set the map's theme in return (`box.rmapTheme`).
 
 With a mouse the title shows on hover and a click goes to the entry. A finger has no hover, so on a
 touch screen the first tap opens a short card (topic, title, coauthors, venue) and the second tap,
 or the card's button, goes to the entry. The button's words are set in `GO` in `make_map.py`.
 The comment at the top of `src/map.js` lists the events and handles.
 
+The Policy section is a short list without a map of its own. `SECTIONS` in `make_map.py` says how
+to give it one.
+
 ## Where the code comes from
 
-`build.py` and `src/` are adapted from [research-map](https://github.com/xuyiqing/research-map)
-1.1.0 by Yiqing Xu, under the MIT license in `LICENSE`. The local changes are marked `local:` in
-the code:
+`build.py` and `src/` are [research-map](https://github.com/xuyiqing/research-map) 1.1.0 by Yiqing
+Xu, under the MIT license in `LICENSE`, as adapted by Jose Morales-Arilla for
+[his site](https://github.com/josemoralesarilla/personal_webpage). His changes are marked `local:`
+in the code:
 
-- a mark's shape says what a work is (circle: research; square: policy report) and its fill says
+- a mark's shape says what a work is (circle: research; square: policy writing) and its fill says
   where it stands (solid: published or accepted; ring with a dot: revise and resubmit; hollow:
   working paper; dashed: in progress or draft);
 - the key under the full map is a row of buttons that show one kind of mark at a time, and works
@@ -61,5 +72,8 @@ the code:
 - the timeline ends in columns for what is not yet published (Accepted, Working papers, In progress);
 - the card shows coauthors, the stage or venue, an award, and the entry's links;
 - one file can carry several maps, each drawn in the box that names it, and a map can be embedded
-  in a page that lists the works itself (events and handles for that page);
-- the site's colors and typefaces.
+  in a page that lists the works itself (events and handles for that page).
+
+Two changes were made for this site: `make_map.py` builds one home-page map instead of two, and
+`src/map.css` takes its ink, accent, rules and typefaces from the page's own CSS variables
+(`assets/css/site.css`), so the map follows the site's look without being rebuilt.

@@ -40,7 +40,9 @@ where: [Paraguay, Venezuela, Indonesia, Global]
 links:
   add:
     - [brokering-votes, brokers-payroll, "political brokers"]
+    - [brokering-votes, poll-workers, "parties and votes"]
     - [brokering-votes, voting-technology, "clientelism"]
+    - [brokers-payroll, voting-technology, "brokers and clientelism"]
     - [poll-workers, voting-technology, "how elections are run"]
     - [patronage-hierarchies, brokers-payroll, "patronage in public employment"]
     - [patronage-hierarchies, coalition-trimming, "political appointments"]
@@ -51,8 +53,16 @@ links:
     - [customs-ml, technological-capacity, "technology in tax administration"]
     - [technological-capacity, igc-ai-taxation, "technology in taxation"]
     - [land-misallocation, village-fund, "rural economies"]
-  cut: []
+  cut:
+    # a shared word, not a shared topic
+    - [brokering-votes, coalition-trimming]
+    - [brokering-votes, village-fund]
+    - [patronage-hierarchies, poll-workers]
+    - [patronage-hierarchies, voting-technology]
+    - [poll-workers, coalition-trimming]
+    - [poll-workers, technological-capacity]
 
 # Words that say nothing about topic here: common research words.
 ignore_words: [evidence, theory, case, effect, effects, find, findings, results, show, using,
-               around, world, study, paper, more, less, among, through, upon, improving]
+               around, world, study, paper, more, less, among, through, upon, improving,
+               political, likely, share]
