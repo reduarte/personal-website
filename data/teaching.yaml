@@ -2,7 +2,7 @@
 # Fields of a course: title, code (optional), group, institution, place, term, notes (lines under
 # the entry, markdown) and links (label + url).
 # `award` (optional, markdown) is a highlighted line at the top of the section.
-award: "Awarded the *Certificate of Distinction for Excellence in Teaching* at Harvard University (Fall 2021)."
+award: "Awarded a *Certificate of Distinction for Excellence in Teaching* at Harvard University (Fall 2021)."
 groups:
   - "Guest lecturer"
   - "Teaching fellow"
