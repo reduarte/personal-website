@@ -1,0 +1,21 @@
+# Policy writing, newest first.
+# Fields: title, url, publisher, date (as shown), year, coauthors, links (label + url).
+# map: places a piece on the full research map (/research-map/) and sets its topic: key (also the
+# piece's address on the page, #w-key), theme (an id from data/research_map.yaml) and where (places
+# it is about). After changes, run python tools/research-map/make_map.py and commit what it writes.
+reports:
+  - title: "Modernising customs risk management in capacity-constrained environments: Introducing machine learning for risk assessment"
+    map: {key: igc-customs-brief, theme: customs, where: [Paraguay]}
+    url: "https://www.theigc.org/publications/modernising-customs-risk-management-capacity-constrained-environments-introducing"
+    publisher: "International Growth Centre (IGC)"
+    date: "November 2026"
+    year: "2026"
+    coauthors: "Jonathan Chang, Ernesto Dal Bó, Frederico Finan, and Laura Schechter"
+
+  - title: "Intelligent taxation and AI: Promises and pitfalls"
+    map: {key: igc-ai-taxation, theme: customs, where: [Global]}
+    url: "https://www.theigc.org/blogs/intelligent-taxation-ai"
+    publisher: "International Growth Centre (IGC)"
+    date: "January 2026"
+    year: "2026"
+    coauthors: "Anders Jensen"

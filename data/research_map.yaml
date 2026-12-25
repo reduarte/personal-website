@@ -1,0 +1,58 @@
+# Topics and research maps. Every entry of research.yaml and policy.yaml with a `map:` tag belongs to
+# one of the themes below. The themes are the topic filter of the Research section and the bubbles
+# of the maps: the papers' map in the Research section, and papers and policy writing together at
+# /research-map/.
+#
+# After changing this file, or a title, abstract or map tag in research.yaml or policy.yaml, or
+# moving a paper to another group, rebuild the maps:   python tools/research-map/make_map.py
+title: "Research map"
+intro: >-
+  Each mark is a paper or a piece of policy writing, grouped by topic and joined to the works
+  closest to it. Point at a mark for its title, or select it for details.
+
+# Themes, in the order they sit around the map (neighbours in this list are neighbours on the map).
+#   id     what `theme:` in a map tag refers to
+#   name   shown on the map and on the topic buttons
+#   color  the four colors were checked together to stay apart for color-blind readers and to show
+#          on white (worst pair 9.4 under simulated color blindness, target 8 or more). Change one
+#          only with a re-check of all four.
+themes:
+  - id: clientelism
+    name: "Clientelism and elections"
+    color: "#2a66b3"
+  - id: patronage
+    name: "Patronage and bureaucracy"
+    color: "#a33b6e"
+  - id: customs
+    name: "Customs, taxation and state capacity"
+    color: "#0e9a86"
+  - id: land
+    name: "Land and local public finance"
+    color: "#cf6a1f"
+
+# The Where buttons above the full map, in this order. Each needs at least one entry tagged with it.
+where: [Paraguay, Venezuela, Indonesia, Global]
+
+# Links come from the words that titles and abstracts share. Most papers in preparation have no
+# abstract yet, so most links here are set by hand. The third item is what the two works share; it
+# shows when a reader points at the link, so keep it to what the titles themselves say.
+#   add: [key, key, what the two share]     cut: [key, key]
+links:
+  add:
+    - [brokering-votes, brokers-payroll, "political brokers"]
+    - [brokering-votes, voting-technology, "clientelism"]
+    - [poll-workers, voting-technology, "how elections are run"]
+    - [patronage-hierarchies, brokers-payroll, "patronage in public employment"]
+    - [patronage-hierarchies, coalition-trimming, "political appointments"]
+    - [patronage-hierarchies, customs-ml, "inspections at Paraguayan customs"]
+    - [patronage-hierarchies, customs-efficiency, "customs performance"]
+    - [customs-ml, customs-efficiency, "customs administration"]
+    - [customs-ml, igc-customs-brief, "machine learning for customs risk assessment"]
+    - [customs-ml, technological-capacity, "technology in tax administration"]
+    - [technological-capacity, igc-ai-taxation, "technology in taxation"]
+    - [land-misallocation, village-fund, "rural economies"]
+  cut: []
+
+# Words that say nothing about topic here: common research words.
+ignore_words: [evidence, theory, case, effect, effects, find, findings, results, show, using,
+               around, world, study, paper, more, less, among, through, upon, improving]

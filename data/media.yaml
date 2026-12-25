@@ -1,0 +1,14 @@
+# Opinion pieces and media appearances, newest first.
+# opinion: title, url, outlet, date, and translation (optional: the title in English, shown in
+# brackets under a title in another language).
+# interviews: leave empty until there are some; the heading shows only when the list has entries.
+# Each topic is {id, topic, entries}, and an entry is {title, url, date} or, for several outlets,
+# {title, date, appearances: [{outlet, url, date, note}]}.
+opinion:
+  - title: "Aprendiendo de la historia: para acabar con el nepotismo, hay que levantarse"
+    translation: "Learning from history: to end nepotism, we must rise up"
+    url: "https://www.abc.com.py/opinion/2024/01/31/paraguay-no-esta-condenado-a-la-corrupcion-eterna/"
+    outlet: "ABC Color"
+    date: "January 2024"
+
+interviews: []

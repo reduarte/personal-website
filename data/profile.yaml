@@ -1,0 +1,91 @@
+# Who the site is about: header, biography, side facts, links and contact details.
+name: "Raul Duarte"
+role: "Postdoctoral Fellow"
+institution: "Cowles Foundation, Yale University"
+# The university alone, for the page's machine-readable description (search engines).
+affiliation: "Yale University"
+description: "Raul Duarte is a political economist studying state capacity, corruption, and the political economy of development."
+cv: "uploads/cv.pdf"
+
+# Biography paragraphs (markdown). The first one is set larger.
+bio:
+  - >-
+    I am a Postdoctoral Fellow at the [Cowles Foundation for Research in
+    Economics](https://cowles.yale.edu/visiting-faculty/postdoctoral-fellows-program) at Yale
+    University, affiliated with its [Political Economy
+    program](https://cowles.yale.edu/political-economy). In 2027, I will join [Florida International
+    University](https://economics.fiu.edu/) as an Assistant Professor of Economics. My research spans
+    political economy, economic development, comparative politics, and public finance. Among my
+    specific interests are state capacity, corruption, applied machine learning, social networks,
+    electoral integrity, and clientelism. My coauthored work is published in the *Review of Economic
+    Studies*.
+  - >-
+    I earned my [PhD in Political Economy &
+    Government](https://www.hks.harvard.edu/educational-programs/doctoral-programs/phd-political-economy-government)
+    from Harvard University. Before my doctoral studies, I graduated from Harvard Kennedy School's
+    [MPA/ID
+    program](https://www.hks.harvard.edu/educational-programs/masters-programs/master-public-administration-international-development)
+    and from Washington University in St. Louis, where I studied Economics and Mathematics. I have
+    also worked as a consultant for the World Bank and the Inter-American Development Bank.
+
+interests:
+  - "Political Economy"
+  - "Development Economics"
+  - "Public Finance"
+  - "Comparative Politics"
+  - "State Capacity"
+  - "Corruption"
+  - "Applied Machine Learning"
+
+education:
+  - degree: "PhD in Political Economy & Government"
+    institution: "Harvard University"
+    year: "2026"
+  - degree: "Master in Public Administration in International Development (MPA/ID)"
+    institution: "Harvard Kennedy School"
+    year: "2019"
+  - degree: "Bachelor of Arts in Economics"
+    institution: "Washington University in St. Louis"
+    year: "2015"
+
+links:
+  - label: "Google Scholar"
+    url: "https://scholar.google.com/citations?user=g5CkCLAAAAAJ&hl=en"
+  - label: "GitHub"
+    url: "https://github.com/reduarte"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/rduartegonzalez/"
+  - label: "X"
+    url: "https://x.com/rduartegonzalez"
+  - label: "Bluesky"
+    url: "https://bsky.app/profile/rduartegonzalez.bsky.social"
+
+# The email address is kept in two parts on purpose. The page never prints the whole address or a
+# mailto: link in its HTML: a script puts the two parts together in the reader's browser
+# (assets/js/site.js), and without JavaScript the reader sees "user 'at' domain". This keeps the
+# address away from the harvesters that scan pages for name@domain. Do not add a field with the
+# whole address.
+contact:
+  email_user: "raul.duarte"
+  email_domain: "yale.edu"
+  address:
+    - "30 Hillhouse Avenue"
+    - "New Haven, CT 06511"
+    - "United States"
+
+# Three recent pieces shown under the biography. Swap freely. `source` is optional.
+highlights:
+  - kind: "Article"
+    source: "Review of Economic Studies"
+    date: "2025"
+    title: "Brokering Votes with Information Spread via Social Networks"
+    url: "https://academic.oup.com/restud/advance-article/doi/10.1093/restud/rdaf075/8243643"
+  - kind: "Working paper"
+    date: "2026"
+    title: "Patronage Hierarchies, Corruption, and Tax Collection"
+    url: "uploads/Patronage_Hierarchies_Tax.pdf"
+  - kind: "Policy brief"
+    source: "International Growth Centre"
+    date: "November 2026"
+    title: "Modernising customs risk management in capacity-constrained environments: Introducing machine learning for risk assessment"
+    url: "https://www.theigc.org/publications/modernising-customs-risk-management-capacity-constrained-environments-introducing"
