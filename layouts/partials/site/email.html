@@ -1,0 +1,15 @@
+{{- /* The contact email, without the address in the page.
+
+   The served HTML never holds the whole address or a mailto: link, so the harvesters that scan
+   pages for name@domain find nothing. The two parts sit in separate attributes and
+   assets/js/site.js puts them together in the reader's browser, as a normal one-click link.
+
+   Call with: contact (site.Data.profile.contact) and, optionally, label.
+     with a label    a link that says the label; without JavaScript it goes to the Contact section
+     without one     the address itself; without JavaScript it reads "user 'at' domain" */ -}}
+{{- $c := .contact -}}
+{{- if .label -}}
+<a href="{{ "/" | relURL }}#contact" data-email-user="{{ $c.email_user }}" data-email-domain="{{ $c.email_domain }}" data-email-keep>{{ .label }}</a>
+{{- else -}}
+<span data-email-user="{{ $c.email_user }}" data-email-domain="{{ $c.email_domain }}">{{ $c.email_user }} 'at' {{ $c.email_domain }}</span>
+{{- end -}}

@@ -1,5 +1,5 @@
 {{- $d := site.Data.teaching -}}
-{{- $groups := slice "Instructor" "Teaching fellow" -}}
+{{- $groups := $d.groups -}}
 <section class="section" id="teaching" aria-labelledby="teaching-h">
   <div class="wrap section__grid">
     <div class="section__label">
@@ -31,7 +31,7 @@
               <p class="row__meta">{{ . | markdownify }}</p>
               {{- end }}
               {{- with .links }}
-              <p class="row__links">{{ range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>{{ end }}</p>
+              <p class="row__links">{{ range . }}<a href="{{ .url | relURL }}" target="_blank" rel="noopener">{{ .label }}</a>{{ end }}</p>
               {{- end }}
             </div>
           </li>

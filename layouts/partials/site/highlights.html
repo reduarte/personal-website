@@ -8,8 +8,8 @@
       {{- range . }}
       <li class="card">
         <p class="card__kind">{{ .kind }}</p>
-        <h3><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title | markdownify }}</a></h3>
-        <p class="card__src">{{ .source }}, {{ .date }}</p>
+        <h3><a href="{{ .url | relURL }}" target="_blank" rel="noopener">{{ .title | markdownify }}</a></h3>
+        <p class="card__src">{{ with .source }}{{ . }}, {{ end }}{{ .date }}</p>
       </li>
       {{- end }}
     </ul>

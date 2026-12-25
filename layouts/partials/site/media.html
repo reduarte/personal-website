@@ -1,3 +1,5 @@
+{{- /* Opinion articles and, once there are some, interviews and media appearances. With interviews
+       the section has two columns and a table of contents; without, it is one list. */ -}}
 {{- $d := site.Data.media -}}
 {{- $shown := 6 -}}
 {{- $shownTopics := 3 -}}
@@ -9,17 +11,19 @@
 <section class="section" id="opinion" aria-labelledby="media-h">
   <div class="wrap section__grid">
     <div class="section__label">
-      <h2 id="media-h">Media and opinion</h2>
+      <h2 id="media-h">Opinion and media</h2>
+      {{- if $d.interviews }}
       <ul class="toc">
-        <li><a href="#opinion-articles"><span>Opinion articles</span><span class="n">{{ len $d.opinion }}</span></a></li>
+        <li><a href="#opinion-articles"><span>Opinion articles and blog posts</span><span class="n">{{ len $d.opinion }}</span></a></li>
         <li><a href="#interviews"><span>Interviews and media</span><span class="n">{{ $n }}</span></a></li>
       </ul>
       <p class="related" data-related-note hidden>Marked below: pieces related to <cite></cite>. <button type="button" class="link-btn" data-related-clear>Clear</button></p>
+      {{- end }}
     </div>
-    <div class="section__body columns">
+    <div class="section__body{{ if $d.interviews }} columns{{ end }}">
       {{- $rest := after $shown $d.opinion }}
       <div class="group" id="opinion-articles">
-        <h3>Opinion articles</h3>
+        <h3>Opinion articles and blog posts</h3>
         <ul class="clips">
           {{- range first $shown $d.opinion }}
           {{ partial "site/clip.html" . }}
@@ -36,6 +40,7 @@
         </details>
         {{- end }}
       </div>
+      {{- if $d.interviews }}
       {{- $restTopics := after $shownTopics $d.interviews }}
       <div class="group" id="interviews">
         <h3>Interviews and media</h3>
@@ -51,6 +56,7 @@
         </details>
         {{- end }}
       </div>
+      {{- end }}
     </div>
   </div>
 </section>

@@ -9,6 +9,21 @@
     } catch (e) { /* not allowed here */ }
   }
 
+  // The contact email. The page holds the address in two parts (layouts/partials/site/email.html), so
+  // that the whole address and a mailto: link are never in the served HTML, where harvesters look.
+  // Here the parts become a normal link. An element marked data-email-keep keeps its own words
+  // ("Email"); any other shows the address.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-email-user]'), function (el) {
+    var address = el.getAttribute('data-email-user') + '@' + el.getAttribute('data-email-domain');
+    var link = el.tagName === 'A' ? el : document.createElement('a');
+    link.href = 'mail' + 'to:' + address;
+    if (link !== el) {
+      link.textContent = address;
+      el.textContent = '';
+      el.appendChild(link);
+    }
+  });
+
   // Abstracts: collapsed by default, opened one at a time or all together.
   var toggles = Array.prototype.slice.call(document.querySelectorAll('.toggle[aria-controls]'));
 

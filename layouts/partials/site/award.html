@@ -2,9 +2,11 @@
   <p class="row__date">{{ .year }}</p>
   <div class="row__body">
     <h3 class="row__title">{{ .name }}</h3>
-    <p class="row__meta">{{ .by }}</p>
-    {{- with .for }}
-    <p class="row__meta">For the article {{ if $.key }}<a href="#w-{{ $.key }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</p>
+    {{- with .by }}
+    <p class="row__meta">{{ . }}</p>
+    {{- end }}
+    {{- with .with }}
+    <p class="row__meta">with {{ . }}</p>
     {{- end }}
   </div>
 </li>

@@ -17,7 +17,7 @@
           {{- range $p.links }}
           <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a></li>
           {{- end }}
-          <li><a href="mailto:{{ $p.contact.email }}">Email</a></li>
+          <li>{{ partial "site/email.html" (dict "contact" $p.contact "label" "Email") }}</li>
         </ul>
       </div>
     </div>
