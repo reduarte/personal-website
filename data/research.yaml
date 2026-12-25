@@ -46,6 +46,9 @@ groups:
         map: {key: patronage-hierarchies, theme: patronage, where: [Paraguay]}
         url: "uploads/Patronage_Hierarchies_Tax.pdf"
         year: "2026"
+        links:
+          - label: "PDF"
+            url: "uploads/Patronage_Hierarchies_Tax.pdf"
         abstract: >-
           Patronage, hiring on political loyalty rather than merit, is thought to undermine
           bureaucratic performance, yet is rarely measured across hierarchical layers. Using around
@@ -62,6 +65,9 @@ groups:
         url: "uploads/Partisan_Poll_Workers.pdf"
         year: "2026"
         coauthors: "Andrés Carrizosa"
+        links:
+          - label: "PDF"
+            url: "uploads/Partisan_Poll_Workers.pdf"
         abstract: >-
           Does poll workers' partisanship affect electoral outcomes? Many countries have party
           representatives count the votes, expecting mutual control to ensure fairness. Yet parties
@@ -77,6 +83,9 @@ groups:
         url: "uploads/Coalition_Trimming.pdf"
         year: "2025"
         coauthors: "Jesús Daboin Pacheco and José Morales-Arilla"
+        links:
+          - label: "PDF"
+            url: "uploads/Coalition_Trimming.pdf"
         abstract: >-
           Do leaders court or cut the entourage of sidelined elites during economic crises? We look
           at the case of Rafael Ramirez, Venezuela's former Oil Czar, who was purged from Chavismo's
