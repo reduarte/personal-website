@@ -19,6 +19,14 @@ enableRobotsTXT: true
 enableGitInfo: false
 disableAliases: true
 
+params:
+  # The look (colors and typefaces) the site is served with: one of the blocks in
+  # assets/css/looks.css (pine, petrol, oxblood).
+  look: pine
+  # PREVIEW ONLY, while a look is being chosen: shows a small bar that flips between the looks,
+  # and lets ?look=name do the same. Remove before the redesign goes live.
+  look_preview: true
+
 # The portrait is resized for the hero and the page icon.
 imaging:
   resampleFilter: lanczos

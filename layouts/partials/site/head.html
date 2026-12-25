@@ -1,7 +1,14 @@
 {{- $p := site.Data.profile -}}
-{{- $css := resources.Get "css/site.css" | minify | fingerprint -}}
+{{- /* One stylesheet: the look (colors and typefaces) and the structure. */ -}}
+{{- $css := slice (resources.Get "css/looks.css") (resources.Get "css/site.css") | resources.Concat "css/site.css" | minify | fingerprint -}}
 {{- $portrait := resources.Get "media/portrait.jpg" -}}
 {{- $icon := resources.Get "media/icon.png" -}}
+{{- /* The two font files the first screen needs, by look (params.look), fetched early. */ -}}
+{{- $look := site.Params.look | default "pine" -}}
+{{- $first := dict
+      "pine" (slice "newsreader-latin-opsz-normal" "libre-franklin-latin-wght-normal")
+      "petrol" (slice "ibm-plex-serif-latin-400-normal" "ibm-plex-sans-latin-wght-normal")
+      "oxblood" (slice "literata-latin-opsz-normal" "source-sans-3-latin-wght-normal") -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ if .IsHome }}{{ $p.name }}{{ else }}{{ .Title }} · {{ $p.name }}{{ end }}</title>
@@ -20,14 +27,19 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ (.Fill "32x32 Center").RelPermalink }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ (.Fill "180x180 Center").RelPermalink }}">
 {{- end }}
-<link rel="preload" href="{{ "fonts/source-serif-4-latin-opsz-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ "fonts/source-sans-3-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- range index $first $look }}
+<link rel="preload" href="{{ printf "fonts/%s.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 <script>document.documentElement.className = 'js';</script>
+{{- if site.Params.look_preview }}
+{{- /* Preview only: ?look=pine|petrol|oxblood shows the page in that look and keeps it for the visit. */}}
+<script>(function(){var m=/[?&]look=(pine|petrol|oxblood)\b/.exec(location.search),l=m?m[1]:null;try{if(l){sessionStorage.setItem('look',l);}else{l=sessionStorage.getItem('look');}}catch(e){}if(l){document.documentElement.setAttribute('data-look',l);}})();</script>
+{{- end }}
 {{- if .IsHome }}
 <script type="application/ld+json">
 {{- $same := slice -}}
 {{- range $p.links }}{{ $same = $same | append .url }}{{ end -}}
-{{- dict "@context" "https://schema.org" "@type" "Person" "name" $p.name "jobTitle" $p.role "url" site.BaseURL "image" $portrait.Permalink "description" $p.description "affiliation" (dict "@type" "CollegeOrUniversity" "name" $p.institution) "sameAs" $same | jsonify | safeJS -}}
+{{- dict "@context" "https://schema.org" "@type" "Person" "name" $p.name "jobTitle" $p.role "url" site.BaseURL "image" $portrait.Permalink "description" $p.description "affiliation" (dict "@type" "CollegeOrUniversity" "name" ($p.affiliation | default $p.institution)) "sameAs" $same | jsonify | safeJS -}}
 </script>
 {{- end }}
