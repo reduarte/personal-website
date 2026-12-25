@@ -1,0 +1,22 @@
+/* The research map page (/research-map/). The map's own styles travel inside research-map.js;
+   this file styles the page around it. */
+
+.mappage { padding: 60px 0 76px; }
+.mappage h1 {
+  margin: 18px 0 18px;
+  font: 400 clamp(38px, 5vw, 58px)/1.04 var(--serif);
+  letter-spacing: -0.022em;
+}
+.mappage .lead {
+  max-width: 760px;
+  font-size: 19.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.mappage .mapbox { margin: 40px 0 0; }
+.mappage .mapnote { max-width: 760px; margin-top: 20px; font-size: 14.5px; }
+
+@media (max-width: 860px) {
+  .mappage { padding: 40px 0 52px; }
+  .mappage .mapbox { margin-top: 30px; }
+}

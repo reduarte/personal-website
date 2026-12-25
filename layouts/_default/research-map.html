@@ -1,0 +1,24 @@
+{{ define "head" }}
+{{- /* The research map page: research and policy writing on one map. The drawing is
+       assets/js/research-map.js, built from the data files by tools/research-map/make_map.py. The works
+       themselves are listed on the home page, in its Research and Policy sections. */ -}}
+{{- $css := resources.Get "css/research-map.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+{{ define "main" }}
+{{- $m := site.Data.research_map -}}
+{{- $size := site.Data.research_map_sizes.full -}}
+{{- $home := "/" | relURL -}}
+<section class="mappage">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--rule">Research and policy writing <span class="dot">·</span> <span class="nowrap">{{ $size.works }} works</span></p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ $m.intro }}</p>
+    <div class="mapbox" data-research-map role="group" aria-label="Map of research and policy writing by topic" style="--map-wide:{{ $size.wide | safeCSS }};--map-tall:{{ $size.tall | safeCSS }}"></div>
+    <noscript><p class="mapnote">The map needs JavaScript to draw. The same works are listed on the home page.</p></noscript>
+    <p class="mapnote">Links come from the words that titles and abstracts share, corrected by hand. The same works as lists: <a href="{{ $home }}#papers">Research</a> and <a href="{{ $home }}#policy">Policy</a>.</p>
+  </div>
+</section>
+{{ $map := resources.Get "js/research-map.js" | fingerprint }}
+<script src="{{ $map.RelPermalink }}" defer></script>
+{{ end }}

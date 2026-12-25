@@ -1,0 +1,12 @@
+# Written by tools/research-map/make_map.py. Do not edit: the pages use these sizes to keep room
+# for each map before it is drawn.
+full:
+  wide: 600 / 340
+  tall: 320 / 336
+  works: 13
+  links: 15
+research:
+  wide: 600 / 340
+  tall: 320 / 316
+  works: 11
+  links: 12

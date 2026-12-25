@@ -1,0 +1,26 @@
+<div class="topic" id="media-{{ .id }}">
+  <h4 class="topic__label">{{ .topic | markdownify }}</h4>
+  <ul class="clips">
+    {{- range $e := .entries }}
+    {{- $apps := $e.appearances }}
+    <li class="clip" data-topic="{{ $e.about | default $.id }}"{{ with $e.about }} id="media-{{ . }}"{{ end }}>
+      {{- with $e.title }}
+      <h5>{{ if $e.url }}<a href="{{ $e.url }}" target="_blank" rel="noopener">{{ . | markdownify }}</a>{{ else }}{{ . | markdownify }}{{ end }}</h5>
+      {{- end }}
+      {{- if not $apps }}
+      <p class="clip__meta">{{ $e.date }}</p>
+      {{- else if or $e.date (eq (len $apps) 1) }}
+      <p class="clip__meta">
+        {{- range $i, $a := $apps }}{{ if $i }}, {{ end }}<a href="{{ $a.url }}" target="_blank" rel="noopener">{{ $a.outlet | markdownify }}</a>{{ with $a.note }} <span class="nowrap">({{ . }})</span>{{ end }}{{ end -}}
+        <span class="dot">·</span>{{ $e.date | default (index $apps 0).date }}</p>
+      {{- else }}
+      <ul class="clip__list">
+        {{- range $apps }}
+        <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .outlet | markdownify }}</a>{{ with .note }} <span class="nowrap">({{ . }})</span>{{ end }}<span class="dot">·</span>{{ .date }}</li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</div>

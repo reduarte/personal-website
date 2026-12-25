@@ -1,0 +1,34 @@
+{{- $p := site.Data.profile -}}
+<footer class="site-footer" id="contact" aria-labelledby="contact-h">
+  <div class="wrap section__grid">
+    <div class="section__label">
+      <h2 id="contact-h">Contact</h2>
+    </div>
+    <div class="footer__cols">
+      <div>
+        <h3>Email</h3>
+        <p>{{ partial "site/email.html" (dict "contact" $p.contact) }}</p>
+      </div>
+      <div>
+        <h3>Office</h3>
+        <address>{{ range $i, $l := $p.contact.address }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</address>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <ul>
+          {{- range $p.links }}
+          <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a></li>
+          {{- end }}
+          <li><a href="{{ $p.cv | relURL }}">Curriculum vitae (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="footer__base">
+      <p>© {{ now.Format "2006" }} {{ $p.name }}. This work is licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a>.</p>
+      <p>Updated {{ now.Format "January 2006" }}</p>
+    </div>
+    <p class="footer__credit">Layout adapted from <a href="https://josemoralesarilla.com/" target="_blank" rel="noopener">Jose Morales-Arilla</a>’s site. Research map built with <a href="https://github.com/xuyiqing/research-map" target="_blank" rel="noopener">research-map</a> by Yiqing Xu.</p>
+  </div>
+</footer>

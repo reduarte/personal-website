@@ -1,0 +1,13 @@
+<li class="row"{{ with .map }} id="w-{{ .key }}" data-theme="{{ .theme }}"{{ end }}>
+  <p class="row__date">{{ .date }}</p>
+  <div class="row__body">
+    <h4 class="row__title">{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title | markdownify }}</a>{{ else }}{{ .title | markdownify }}{{ end }}{{ with .status }} <span class="tag tag--inline">{{ . }}</span>{{ end }}</h4>
+    <p class="row__meta row__meta--split"><span>{{ .publisher }}</span>{{ with .map }}{{ partial "site/topic-tag.html" .theme }}{{ end }}</p>
+    {{- with .coauthors }}
+    <p class="row__meta">with {{ . }}</p>
+    {{- end }}
+    {{- with .links }}
+    <p class="row__links">{{ range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>{{ end }}</p>
+    {{- end }}
+  </div>
+</li>
