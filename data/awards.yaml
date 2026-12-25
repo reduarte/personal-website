@@ -4,6 +4,8 @@
 # The first `shown` entries are listed; the rest sit behind "Show earlier".
 shown: 6
 awards:
+  - year: "2026"
+    name: "Ronald Coase Institute Workshop Fellowship"
   - year: "2025"
     name: "International Growth Centre Research Scoping Grant"
     with: "Ernesto Dal Bó, Frederico Finan, and Laura Schechter"
