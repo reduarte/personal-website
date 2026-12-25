@@ -51,6 +51,9 @@ html[data-look="petrol"] {
   --on-deep-muted: #98b3bb;
   --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* a wider face than Newsreader: the opening paragraph runs a size smaller */
+  --lead: 20px;
+  --lead-small: 18.5px;
 }
 
 /* ------------------------------------------------------------- oxblood
@@ -72,6 +75,9 @@ html[data-look="oxblood"] {
   --on-deep-muted: #c9a49c;
   --serif: "Literata", Georgia, "Times New Roman", serif;
   --sans: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* a wider face than Newsreader: the opening paragraph runs a size smaller */
+  --lead: 20px;
+  --lead-small: 18.5px;
 }
 
 /* ---------------------------------------------------------------- fonts

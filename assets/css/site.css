@@ -222,7 +222,7 @@ html:not(.js) .link-btn { display: none; }
 .hero__bio p { color: var(--ink-2); }
 .hero__bio p + p { margin-top: 18px; }
 .hero__bio .lead {
-  font-size: 21.5px;
+  font-size: var(--lead, 21.5px);
   line-height: 1.52;
   color: var(--ink);
 }
@@ -832,7 +832,7 @@ html:not(.js) .topics { display: none; }
 
 @media (max-width: 680px) {
   body { font-size: 17px; }
-  .hero__bio .lead { font-size: 19.5px; }
+  .hero__bio .lead { font-size: var(--lead-small, 19.5px); }
   .cards, .columns, .tool, .footer__cols { grid-template-columns: minmax(0, 1fr); }
   .cards { gap: 24px; }
   .columns { gap: 52px; }
